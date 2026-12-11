@@ -30,3 +30,6 @@ test-results/
 playwright-report/
 blob-report/
 .playwright/
+
+# direnv / nix-direnv cache
+.direnv/

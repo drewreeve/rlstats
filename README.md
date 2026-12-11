@@ -9,6 +9,23 @@ really wanted to you could. It's pretty simple really:
 * Flask frontend to show it all off with some charts courtesy of
   [Chart.js](https://www.chartjs.org/)
 
+## Development environment
+
+The toolchain (Python, uv, Node, pre-commit, rrrocket) comes from `flake.nix`.
+With [direnv](https://direnv.net/) and nix-direnv, run `direnv allow` once and
+it loads on `cd`; otherwise use `nix develop`. Then:
+
+```bash
+uv sync     # Python dependencies into .venv
+npm ci      # front-end test tooling (Playwright)
+```
+
+CI runs every step inside the same dev shell.
+
+To bump rrrocket, change `rrrocketVersion` and the three release hashes in
+`flake.nix` (get each with `nix store prefetch-file <release tarball URL>`),
+and `RRROCKET_VERSION` in the `Dockerfile`.
+
 ## Requirements
 
 Replay files must have a reliable match start time. This means either:

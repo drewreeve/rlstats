@@ -4,7 +4,7 @@
 // to createTransport(). So exercising the core here exercises what ships. The
 // e2e parity test (tests/e2e/replay.spec.js) guards that that stays true.
 //
-// Run: node --test tests/js/   (or `mise run test-js`)
+// Run: node --test tests/js/   (or `npm test`)
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

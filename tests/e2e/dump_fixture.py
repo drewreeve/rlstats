@@ -7,7 +7,7 @@ golden output oracle). The JSON is built exactly as the ``/api/matches/{id}/
 replay`` route builds it, so the fixture matches what the browser parses.
 
 Rerun when replay_frames.py changes the meta shape or the packed-buffer format,
-then eyeball ``mise run test-js``:
+then eyeball ``npm test``:
 
     uv run python tests/e2e/dump_fixture.py
 """
