@@ -24,12 +24,12 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${PORT}`,
     navigationTimeout: 45_000,
     trace: "on-first-retry",
-    // Locally, use the installed Chrome with its sandbox on: Playwright's pinned
-    // Chromium lags behind security fixes and launches with --no-sandbox by
-    // default. CI keeps the bundled build, because the sandbox can fail to launch
-    // on stock Ubuntu runners.
-    channel: process.env.CI ? undefined : "chrome",
-    launchOptions: { chromiumSandbox: !process.env.CI },
+    // Use the installed Google Chrome with its sandbox on, locally and in CI
+    // (GitHub's Ubuntu runners ship Chrome, so CI downloads no browser).
+    // Playwright's pinned Chromium lags behind security fixes and launches with
+    // --no-sandbox by default.
+    channel: "chrome",
+    launchOptions: { chromiumSandbox: true },
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
