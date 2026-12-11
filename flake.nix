@@ -8,19 +8,19 @@
     let
       # rrrocket isn't in nixpkgs; use its prebuilt release binaries.
       # Keep the version in step with the Dockerfile's RRROCKET_VERSION.
-      rrrocketVersion = "0.11.8";
+      rrrocketVersion = "0.11.9";
       rrrocketTargets = {
         aarch64-darwin = {
           triple = "aarch64-apple-darwin";
-          hash = "sha256-FAj53A83Qed1X44Z9luNdeA5OU2Lf6H4kSxuKSrPRyM=";
+          hash = "sha256-jrtV1JSaEaSKhjGvWL/PXkOjmAbXEEkPF/o05qIlcQE=";
         };
         x86_64-darwin = {
           triple = "x86_64-apple-darwin";
-          hash = "sha256-KUD05UyAlnyNfS0th3WiPMiUCKBcAHu5mG+9S3IPY/0=";
+          hash = "sha256-WM2x+ulsk2zokKHrDlD+5cvgqmu5KKrrcWV9Hw5Wqsk=";
         };
         x86_64-linux = {
           triple = "x86_64-unknown-linux-musl";
-          hash = "sha256-x4tnRyjekV+hp26n/sFtV99/k3H7vBBi9PULRJmfUw8=";
+          hash = "sha256-H/t06s+a09Oi3fAvqpy5dmGCCYo6kkBFZUYN3ghg4gM=";
         };
       };
 
