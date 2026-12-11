@@ -9,8 +9,8 @@ directly, and testing it tests what ships.
 
 | Suite | Runner | Command | Needs |
 | --- | --- | --- | --- |
-| `tests/js/*.test.js` | Node's built-in test runner | `mise run test-js` | node (via mise) |
-| `tests/e2e/*.spec.js` | Playwright / headless Chromium | `mise run test-e2e` | `npm ci` + `npx playwright install chromium` |
+| `tests/js/*.test.js` | Node's built-in test runner | `npm test` | node (from the Nix dev shell) |
+| `tests/e2e/*.spec.js` | Playwright / headless Chromium | `npm run test:e2e` | `npm ci` + `npx playwright install chromium` |
 
 `tests/e2e/serve_fixture.py` serves the real FastAPI app against a temp DB built
 from the one committed replay, ingested as **match 1**.
@@ -57,7 +57,7 @@ drag, camera presets, name toggle. Add as needed.
 
 `tests/data/replay-viewer/{meta.json, frames.bin}` is server output
 (`replay_frames.py`). Regenerate with `uv run python tests/e2e/dump_fixture.py` when the
-meta shape or packed-buffer format changes, then eyeball `mise run test-js`. The
+meta shape or packed-buffer format changes, then eyeball `npm test`. The
 property tests assert invariants, not specific values, so mild drift is
 harmless.
 

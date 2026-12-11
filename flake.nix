@@ -7,7 +7,7 @@
     { self, nixpkgs }:
     let
       # rrrocket isn't in nixpkgs; use its prebuilt release binaries.
-      # Keep the version in step with mise.toml and the Dockerfile's RRROCKET_VERSION.
+      # Keep the version in step with the Dockerfile's RRROCKET_VERSION.
       rrrocketVersion = "0.11.8";
       rrrocketTargets = {
         aarch64-darwin = {
