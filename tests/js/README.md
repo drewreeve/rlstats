@@ -10,7 +10,7 @@ directly, and testing it tests what ships.
 | Suite | Runner | Command | Needs |
 | --- | --- | --- | --- |
 | `tests/js/*.test.js` | Node's built-in test runner | `npm test` | node (from the Nix dev shell) |
-| `tests/e2e/*.spec.js` | Playwright / headless Chromium | `npm run test:e2e` | `npm ci` + `npx playwright install chromium` |
+| `tests/e2e/*.spec.js` | Playwright / headless Chromium | `npm run test:e2e` | `npm ci` + Google Chrome installed |
 
 `tests/e2e/serve_fixture.py` serves the real FastAPI app against a temp DB built
 from the one committed replay, ingested as **match 1**.
