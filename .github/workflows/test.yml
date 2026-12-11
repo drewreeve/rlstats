@@ -12,32 +12,33 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # Every `run:` step executes inside the flake's dev shell, so CI gets the
+    # same Python, uv, node, pre-commit and rrrocket as `direnv allow` locally.
+    defaults:
+      run:
+        shell: nix develop --command bash -eo pipefail {0}
     steps:
       - uses: actions/checkout@v7
 
-      - uses: jdx/mise-action@v5
+      - uses: DeterminateSystems/determinate-nix-action@v3
 
-      - run: mise run fix-rrrocket
+      - uses: DeterminateSystems/magic-nix-cache-action@v15
 
-      - uses: astral-sh/setup-uv@v10.3.2
-
-      - run: uv sync
+      - run: uv sync --frozen
 
       # Same hooks as the local pre-commit (ruff + pyright), so commits that
       # skipped the hook can't land unchecked.
       - name: Lint and type check
-        run: mise exec -- pre-commit run --all-files --show-diff-on-failure
+        run: pre-commit run --all-files --show-diff-on-failure
 
-      - run: mise exec -- uv run pytest
+      - run: uv run pytest
 
       # -- Front-end (replay viewer) tests --
-      # node/npm come from mise (mise.toml); wrap in `mise exec` for the same
-      # reason the pytest step does — bare tools aren't guaranteed on PATH.
 
       - name: Pure replay-core tests
-        run: mise run test-js
+        run: npm test
 
-      - run: mise exec -- npm ci
+      - run: npm ci
 
       - name: Cache Playwright browsers
         id: playwright-cache
@@ -48,9 +49,9 @@ jobs:
 
       # On a cache hit the browser is already there — just pull the apt libs.
       - if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: mise exec -- npx playwright install-deps chromium
+        run: npx playwright install-deps chromium
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: mise exec -- npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium
 
       - name: Replay viewer e2e
-        run: mise run test-e2e
+        run: npm run test:e2e
