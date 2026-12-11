@@ -4,11 +4,11 @@ requires-python = ">=3.14"
 
 [[package]]
 name = "aiosql"
-version = "15.0"
+version = "16.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/dc/31/97ebbd15ead5cf9c3951d6e8dfafc5e7b7e8c52148768cb7b95cd443fc8a/aiosql-15.0.tar.gz", hash = "sha256:744939fdfb3e0c36d88ccaf1f73cb1cf8cc38e7052666b884502db99aff8f3fd", size = 77429, upload-time = "2026-01-04T19:14:41.239Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/f1/5521a86d6fbe6aa5dbc60201a3221234fe7d5784daa6e02978dbf95dcec1/aiosql-16.2.tar.gz", hash = "sha256:f5931331499f72c6f4869f34d8b5c59d365f2bb43e5007c6aaff4be465300615", size = 80358, upload-time = "2026-11-15T12:08:28.208Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/28/a4/67a07ed3e827a50671d7248624c1d3666243c580b0b0567c62d12e1c6de7/aiosql-15.0-py3-none-any.whl", hash = "sha256:ba659870914258790da77a999902c0b7712d58754ca2bd335cf2be34a8433b42", size = 26145, upload-time = "2026-01-04T19:14:39.792Z" },
+    { url = "https://files.pythonhosted.org/packages/30/19/3081922f3e885916f88b129f7b419379a8e81cd5a35bf6ba6fb3ad818b22/aiosql-16.2-py3-none-any.whl", hash = "sha256:79c96175400b894ef61b5cd66aac337f06993ea1e70fd6dc220f57359eafb3ad", size = 26792, upload-time = "2026-11-15T12:08:26.49Z" },
 ]
 
 [[package]]
