@@ -22,8 +22,6 @@ jobs:
 
       - uses: DeterminateSystems/determinate-nix-action@v3
 
-      - uses: DeterminateSystems/magic-nix-cache-action@v15
-
       - run: uv sync --frozen
 
       # Same hooks as the local pre-commit (ruff + pyright), so commits that
